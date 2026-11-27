@@ -1,5 +1,6 @@
 # m4011-radiation-sonifier
-
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](#)
+[![EDA: KiCad 9.0](https://img.shields.io/badge/EDA-KiCad%209.0-orange.svg)](#)
 An experimental nuclear instrumentation testbed and real-time stochastic sonification platform built around an M4011 Geiger-Müller (GM) tube, a 400V regulated high-voltage bias stage, and a dual-core ESP32 acquisition/synthesis engine. 
 
 Beyond real-time audio-visual telemetry, this platform is designed to characterize the statistical and physical behavior of gas-filled radiation detectors—including **Poisson arrival statistics, sub-Poisson variance (Fano factor / dead-time distortion), tube dead-time recovery, dark count floors, and electromagnetic/acoustic cross-coupling** between high-current audio stages and high-impedance HV front-ends.
