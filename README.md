@@ -5,7 +5,8 @@
 
 An experimental testbed for radiation detection statistics and real-time sonification, built around an M4011 Geiger–Müller (GM) tube, a regulated 400 V bias supply, and an ESP32. Each accepted ionizing event triggers a note on a pentatonic scale while microsecond-resolution timestamps are logged over UART for later statistical analysis.
 <p align="center">
-<img width="70%" height="70%" alt="image" src="https://github.com/user-attachments/assets/2914e02a-db75-4bc9-822c-e2790ff1768a" />
+<img width="70%" height="70%" alt="image" src="https://github.com/user-attachments/assets/86d8267c-9bf4-47c5-a4cf-ef20cf48d971" />
+
 </p>
 Across ~30.5 hours of background acquisition, we recorded 33,666 accepted events in four primary runs (`run0`–`run3`), 479 events in a supplementary run, and 2 events in a high-voltage-off negative control. At the firmware's native 100 µs dead time, raw counts exhibit mild super-Poissonian (A Fano factor of greater than 1) distribution at 1 s binning (Fano factor <i>F</i> = 1.0206, <i>p</i> &lt; 10<sup>-4</sup>). This variance is traced to a 0.61% population of secondary triggers (204 pulses) arriving 100 µs–1 ms after a primary event, consistent with GM tube afterpulsing or front-end ringdown. Applying a 1.0 ms software dead time eliminates these secondary pulses and recovers stationary Poisson statistics across all tested timescales (1 s to 60 s). <br> <br>
 
