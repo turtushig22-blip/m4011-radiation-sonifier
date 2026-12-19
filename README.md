@@ -3,16 +3,17 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](#)
 [![EDA: KiCad 9.0](https://img.shields.io/badge/EDA-KiCad%209.0-orange.svg)](#)
 
-An experimental testbed for radiation detection statistics and real-time sonification, built around an M4011 Geiger–Müller (GM) tube, a regulated 400 V bias supply, and an ESP32. Each accepted ionizing event triggers a note on a pentatonic scale while microsecond-resolution timestamps are logged over UART for later statistical analysis.
+An experimental testbed for radiation detection statistics and real-time sonification, built around an M4011 Geiger–Müller (GM) tube, a regulated 400 V bias supply, and an ESP32 microcontroller. Each accepted ionizing event triggers a note on a pentatonic scale while microsecond-resolution timestamps are logged over UART for later statistical analysis.
 <p align="center">
 <img width="70%" height="70%" alt="image" src="https://github.com/user-attachments/assets/86d8267c-9bf4-47c5-a4cf-ef20cf48d971" />
 
 </p>
-Across ~30.5 hours of background acquisition, we recorded 33,666 accepted events in four primary runs (`run0`–`run3`), 479 events in a supplementary run, and 2 events in a high-voltage-off negative control. At the firmware's native 100 µs dead time, raw counts exhibit mild super-Poissonian (A Fano factor of greater than 1) distribution at 1 s binning (Fano factor <i>F</i> = 1.0206, <i>p</i> &lt; 10<sup>-4</sup>). This variance is traced to a 0.61% population of secondary triggers (204 pulses) arriving 100 µs–1 ms after a primary event, consistent with GM tube afterpulsing or front-end ringdown. Applying a 1.0 ms software dead time eliminates these secondary pulses and recovers stationary Poisson statistics across all tested timescales (1 s to 60 s). <br> <br>
+Across ~30.5 hours of background acquisition, we recorded 33,666 accepted events in four primary runs (`run0`–`run3`), 479 events in a supplementary run, and 2 events in a high-voltage-off negative control. At the firmware's native 100 µs dead time, raw counts exhibit mild super-Poissonian (with a Fano factor of greater than 1) distribution at 1 s binning (Fano factor <i>F</i> = 1.0206, <i>p</i> &lt; 10<sup>-4</sup>). This variance is traced to a 0.61% population of secondary triggers (204 pulses) arriving between 100 µs–1 ms after a primary event, consistent with GM tube afterpulsing or front-end ringdown---the "after-vibration" of a sensor right after it sends out a pulse. Applying a 1.0 ms software dead time eliminates these secondary pulses and recovers stationary Poisson statistics across all tested timescales (1 s to 60 s). <br> <br>
 
-Watch the [video demonstration](https://www.youtube.com/watch?v=O2PKGvmKlGg) of the synthesizer in operation, showcasing real-time radiation detection, audio synthesis, and data acquisition.
+Watch the [video demonstration](https://www.youtube.com/watch?v=O2PKGvmKlGg) of the synthesizer in operation, showcasing real-time radiation detection, audio synthesis, and data acquisition. (Be sure to turn your volume all the way up, as the audio in our recording is a bit quiet.)
 
 ## Results
+
 
 | Metric | Result |
 | :--- | :--- |
@@ -23,10 +24,9 @@ Watch the [video demonstration](https://www.youtube.com/watch?v=O2PKGvmKlGg) of 
 | HV-off negative control | 2 events in 1,834 s ($0.0654\text{ CPM}$) |
 
 The HV-off control confirms that the ESP32, SPI display, and Class-D audio amplifier introduce negligible interference to the data acquisition.
-
-<img width="1559" height="435" alt="image" src="https://github.com/user-attachments/assets/3894d707-d612-4c5e-aa2b-6ded01075e92" />
-<img width="1559" height="839" alt="image" src="https://github.com/user-attachments/assets/94d56490-e564-4324-8dad-34da2764f35f" />
 <p align="center">
+<img width="99%" height="99%" alt="image" src="https://github.com/user-attachments/assets/3894d707-d612-4c5e-aa2b-6ded01075e92" />
+<img width="1559" height="839" alt="image" src="https://github.com/user-attachments/assets/94d56490-e564-4324-8dad-34da2764f35f" />
 <img width="50%" height="50%" alt="image" src="https://github.com/user-attachments/assets/4330ef76-3e9b-4186-9acd-ca1029a13cbf" />
 <img width="50%" height="50%" alt="image" src="https://github.com/user-attachments/assets/fd119287-656c-4a43-a4b2-8abbdfee9092" />
 <img width="50%" height="50%" alt="image" src="https://github.com/user-attachments/assets/ba8a1b0c-4463-4099-bd11-200c281fcd43" />
